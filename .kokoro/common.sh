@@ -460,7 +460,6 @@ function run_integration_tests() {
   parse_all_submodules "$1"
   printf "Running integration tests for submodules:\n%s\n" "$all_submodules"
 
-  RETURN_CODE=0
   mvn verify -Penable-integration-tests -Pquick-build --projects "$all_submodules" \
     ${INTEGRATION_TEST_ARGS} \
     -B -ntp -fae \
@@ -471,8 +470,9 @@ function run_integration_tests() {
     -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
     -DskipUnitTests=true \
     -Dmaven.wagon.http.retryHandler.count=5 \
-    -T 1C || RETURN_CODE=$?
+    -T 1C
 
+  RETURN_CODE=$?
   printf "Finished integration tests for modules:\n%s\n" "$1"
 }
 
@@ -481,14 +481,14 @@ function run_graalvm_tests() {
   parse_all_submodules "$1"
   printf "Running GraalVM ITs for submodules:\n%s\n" "$all_submodules"
 
-  RETURN_CODE=0
   mvn test -Pnative -Pquick-build --projects "$all_submodules" \
     ${INTEGRATION_TEST_ARGS} \
     -B -ntp -fae \
     -DtrimStackTrace=false \
     -Dorg.slf4j.simpleLogger.showDateTime=true \
-    -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS || RETURN_CODE=$?
+    -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS
 
+  RETURN_CODE=$?
   printf "Finished GraalVM ITs for modules:\n%s\n" "$1"
 }
 
